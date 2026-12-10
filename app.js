@@ -313,7 +313,7 @@ const RAG_CHUNKS = [
   {
     id: "CHUNK-RESUME",
     action: "resume",
-    text: "resume cv curriculum vitae education amity university noida btech cse 2024 2028 cgpa 8.99 class xii genius public school 82.6 class x amity international 90.2 phone 8799728671",
+    text: "resume cv curriculum vitae education amity university noida btech cse 2024 2028 cgpa 8.99 class xii genius public school 82.6 class x amity international 90.2",
     reply:
       "Hridyansh Thakran is a second-year B.Tech CSE undergrad at Amity University, Noida (2024–2028, CGPA 8.99). Open the formatted Resume Sheet below to inspect or print as PDF.",
   },
