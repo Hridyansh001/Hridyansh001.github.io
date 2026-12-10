@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hridyansh Thakran — Symbiote Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG Gooey Filters for Liquid Symbiote Physics -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="symbiote-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7.5" result="blur" />
+        <feColorMatrix
+          in="blur"
+          mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 24 -9"
+          result="goo"
+        />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+
+      <filter id="mascot-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur" />
+        <feColorMatrix
+          in="blur"
+          mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 19 -7"
+          result="goo"
+        />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Cursor-Reactive Living Symbiote Filaments -->
+  <canvas id="tendril-web-canvas" aria-hidden="true"></canvas>
+
+  <!-- Glossy Oozing Symbiote Top Ceiling -->
+  <div class="symbiote-ceiling" aria-hidden="true">
+    <canvas id="symbiote-canvas"></canvas>
+  </div>
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">Hridyansh Thakran<span class="dot">.</span></a>
+      <nav class="nav-menu">
+        <a href="#about">About</a>
+        <a href="#projects">Strains</a>
+        <a href="#skills">Mutations</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="nav-pill" id="nav-resume-btn">Resume</button>
+        <button type="button" class="nav-symbiote-icon" id="nav-venom-btn" title="Summon Venom RAG" aria-label="Summon Venom RAG">
+          <span class="eye-pair"><i></i><i></i></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- HERO SECTION (SPLIT LAYOUT + INTERACTIVE TERMINAL) -->
+    <section class="hero-section">
+      <!-- Animated Symbiote Tendril Curves -->
+      <svg class="hero-veins" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vein-stroke v-pulse-1" d="M-40,210 Q380,145 760,215 T1240,175" fill="none" stroke="rgba(225,29,72,0.28)" stroke-width="1.4" />
+        <path class="vein-stroke v-pulse-2" d="M-40,235 Q460,245 840,185 T1240,220" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.1" />
+      </svg>
+
+      <div class="hero-grid">
+        <!-- Left Column -->
+        <div class="hero-left">
+          <div class="status-pill mono">
+            <span class="status-dot"></span>
+            <span>Host HRIDYANSH · Amity University Noida '28</span>
+          </div>
+
+          <h1 class="hero-name">
+            <span class="liquid-sheen">Hridyansh</span><br />
+            <span class="liquid-sheen">Thakran</span><span class="crimson">.</span>
+          </h1>
+
+          <p class="hero-summary">
+            Second-year B.Tech CSE undergrad at Amity University, Noida focused on backend development,
+            cybersecurity, and AI/ML. Building high-concurrency systems, prompt-security pipelines, and
+            algorithmic solutions.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-primary">
+              <span>Inspect strains →</span>
+            </a>
+            <button type="button" class="btn-secondary" id="hero-resume-btn">Resume</button>
+
+            <div class="social-icons">
+              <a href="https://github.com/Hridyansh001" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.31 3.44 9.81 8.21 11.4.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/hridyansh-t-279350398/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4.98 3.5A2.48 2.48 0 0 0 2.5 6a2.48 2.48 0 0 0 2.48 2.5A2.48 2.48 0 0 0 7.46 6a2.48 2.48 0 0 0-2.48-2.5zM2.8 9.8h4.36V21H2.8V9.8zm7.1 0h4.18v1.53h.06c.58-1.1 2-2.26 4.12-2.26 4.4 0 5.22 2.9 5.22 6.67V21h-4.36v-4.66c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46V21H9.9V9.8z"/></svg>
+              </a>
+              <a href="https://leetcode.com/u/HridyanshThakran/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M13.48 2.86a1.1 1.1 0 0 1 1.56 0l1.42 1.42a1.1 1.1 0 0 1 0 1.56l-5.73 5.73a2.2 2.2 0 0 0 0 3.12l3.82 3.82a2.2 2.2 0 0 0 3.12 0l1.94-1.94a1.1 1.1 0 1 1 1.56 1.56l-1.94 1.94a4.4 4.4 0 0 1-6.24 0l-3.82-3.82a4.4 4.4 0 0 1 0-6.24l5.73-5.73zm-4.1 10.22h9.52a1.1 1.1 0 1 1 0 2.2H9.38a1.1 1.1 0 1 1 0-2.2z"/></svg>
+              </a>
+              <a href="mailto:hridyanshthakran@gmail.com" aria-label="Email" title="hridyanshthakran@gmail.com">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Symbiote Terminal -->
+        <div class="terminal-card" id="terminal-card">
+          <div class="terminal-top">
+            <div class="win-dots">
+              <span class="w-dot red"></span>
+              <span class="w-dot dim"></span>
+              <span class="w-dot dim"></span>
+            </div>
+            <span class="terminal-title mono">symbiote — zsh</span>
+            <button type="button" class="kbd-hint mono" id="focus-term-btn">` / ctrl k</button>
+          </div>
+
+          <div class="terminal-body mono" id="terminal-output">
+            <div class="term-muted">Symbiote OS v2.8 · type 'help' or tap a command below</div>
+            <div class="term-cmd"><span class="crimson">host@venom:~$</span> neofetch</div>
+
+            <div class="neofetch-grid">
+              <pre class="ascii-venom" aria-hidden="true">
+ \  / |  |
+  \/  |--|
+  /\  |  |
+ /  \ |  |</pre>
+              <div class="neofetch-specs">
+                <div><span class="spec-key">host</span><span>Hridyansh Thakran</span></div>
+                <div><span class="spec-key">base</span><span>Amity Noida, B.Tech CSE '28</span></div>
+                <div><span class="spec-key">cgpa</span><span>8.99 / 10.0</span></div>
+                <div><span class="spec-key">focus</span><span>Backend · Security · AI/ML</span></div>
+                <div><span class="spec-key">lc</span><span>200+ Solved (HridyanshThakran)</span></div>
+                <div><span class="spec-key">status</span><span class="status-ok">BONDED</span></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="terminal-input-row mono" id="terminal-form">
+            <span class="crimson">host@venom:~$</span>
+            <input
+              type="text"
+              id="terminal-input"
+              placeholder="enter command..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </form>
+
+          <div class="terminal-chips mono">
+            <button type="button" class="t-chip" data-cmd="help">help</button>
+            <button type="button" class="t-chip" data-cmd="strains">strains</button>
+            <button type="button" class="t-chip" data-cmd="mutations">mutations</button>
+            <button type="button" class="t-chip" data-cmd="cat contact.txt">cat contact.txt</button>
+            <button type="button" class="t-chip" data-cmd="ask venom">ask venom</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT SECTION -->
+    <section id="about" class="content-section">
+      <div class="sec-kicker mono"><span class="sec-num">01</span> / HOST</div>
+      <h2 class="sec-heading">A symbiote host from Noida.</h2>
+
+      <div class="about-grid">
+        <div class="about-left">
+          <p class="about-lead">
+            Hey, I'm Hridyansh, a second-year B.Tech Computer Science Engineering undergrad at Amity University, Noida.
+          </p>
+          <p class="about-desc">
+            I focus on building secure backend architectures, AI prompt data-leak prevention systems, and
+            algorithmic engines in Java, Python, and C++. Outside the terminal, I enjoy listening to music,
+            coding, and catching up on sleep. Inspect my bonded strains below and let's connect!
+          </p>
+
+          <div class="meta-box-grid">
+            <div class="meta-cell">
+              <span class="meta-label mono">BASE</span>
+              <strong>Amity University, Noida · CSE '28</strong>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label mono">ACADEMICS</span>
+              <strong>CGPA 8.99 · B.Tech CSE</strong>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label mono">FOCUS</span>
+              <strong>Backend, Security &amp; AI/ML</strong>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label mono">OFF-SCREEN</span>
+              <strong>Listening to music, coding, sleeping</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Symbiote Host Dossier Card -->
+        <div class="dossier-shell">
+          <div class="dossier-screen">
+            <div class="dossier-nav">
+              <button type="button" class="dossier-tile active" data-record="profile">
+                <span class="tile-icon mono">01</span>
+                <span class="tile-name mono">HOST</span>
+              </button>
+              <button type="button" class="dossier-tile" data-record="education">
+                <span class="tile-icon mono">02</span>
+                <span class="tile-name mono">ACADEMICS</span>
+              </button>
+              <button type="button" class="dossier-tile" data-record="milestones">
+                <span class="tile-icon mono">03</span>
+                <span class="tile-name mono">MILESTONES</span>
+              </button>
+              <button type="button" class="dossier-tile" data-record="links">
+                <span class="tile-icon mono">04</span>
+                <span class="tile-name mono">NETWORK</span>
+              </button>
+            </div>
+
+            <div class="dossier-readout mono" id="dossier-readout">
+              <div class="readout-head">SYMBIOTE RECORD //// <span class="crimson">1/4</span></div>
+              <div class="readout-field">
+                <span class="r-key">1. DESIGNATION</span>
+                <span class="r-val">HRIDYANSH THAKRAN</span>
+              </div>
+              <div class="readout-field">
+                <span class="r-key">2. INSTITUTION</span>
+                <span class="r-val">AMITY UNIVERSITY NOIDA ('28)</span>
+              </div>
+              <div class="readout-field">
+                <span class="r-key">3. LOCATION</span>
+                <span class="r-val">NOIDA, UTTAR PRADESH</span>
+              </div>
+              <div class="readout-field">
+                <span class="r-key">4. CORE STACK</span>
+                <span class="r-val">JAVA · PYTHON · C++ · SQL</span>
+              </div>
+              <div class="readout-watermark">VENOM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PROJECTS ("BONDED STRAINS") -->
+    <section id="projects" class="content-section">
+      <div class="sec-kicker mono"><span class="sec-num">02</span> / SYMBIOSIS</div>
+      <h2 class="sec-heading">Bonded strains.</h2>
+
+      <!-- Featured Full-Width Strain 01: ShadowGuard -->
+      <article class="case-card featured-case">
+        <span class="symbiote-corner tl" aria-hidden="true"></span>
+        <span class="symbiote-corner br" aria-hidden="true"></span>
+        <div class="case-main">
+          <div class="case-top-meta mono">
+            <span><strong class="crimson">Strain 01</strong> Security · Full-Stack</span>
+            <span>Mar – Jul 2026</span>
+          </div>
+          <h3>ShadowGuard — Sensitive Data Leakage Prevention System</h3>
+          <p class="case-summary">
+            Real-time security platform that detects and masks sensitive information in prompts before submission
+            to third-party LLM platforms.
+          </p>
+          <ul class="case-bullets">
+            <li>Combined 10+ regex patterns with Shannon-entropy secret analysis to detect API keys, government IDs, and payment credentials, classifying prompts as <code>SAFE</code>, <code>WARNING</code>, or <code>BLOCKED</code>.</li>
+            <li>Built a Spring Boot REST backend with JWT/BCrypt authentication, PostgreSQL persistence, OCR scanning for PDF/DOCX/image inputs, a Manifest V3 Chrome extension, and a React admin dashboard.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="pill-group mono">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>PostgreSQL</span>
+              <span>React.js</span>
+              <span>JWT</span>
+              <span>Manifest V3</span>
+            </div>
+            <a href="https://github.com/Hridyansh001/ShadowGuard-Compiled" target="_blank" rel="noopener noreferrer" class="source-link mono">
+              Source ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="case-side-panel mono">
+          <div class="side-panel-title">DETECTION PIPELINE</div>
+          <div class="metric-row">
+            <span>regex rules</span>
+            <div class="bar-track"><i style="width: 85%"></i></div>
+            <span>10+</span>
+          </div>
+          <div class="metric-row">
+            <span>entropy scan</span>
+            <div class="bar-track"><i style="width: 92%"></i></div>
+            <span>Shannon</span>
+          </div>
+          <div class="metric-row">
+            <span>doc formats</span>
+            <div class="bar-track"><i style="width: 78%"></i></div>
+            <span>PDF/IMG</span>
+          </div>
+          <div class="metric-row">
+            <span>risk tiers</span>
+            <div class="bar-track"><i style="width: 100%"></i></div>
+            <span>3-Stage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2-Column Strain Cards Grid -->
+      <div class="cases-grid">
+        <!-- Strain 02: Aegis Logistics -->
+        <article class="case-card">
+          <span class="symbiote-corner tl" aria-hidden="true"></span>
+          <span class="symbiote-corner br" aria-hidden="true"></span>
+          <div class="case-top-meta mono">
+            <span><strong class="crimson">Strain 02</strong> Graph · Concurrency · RAG</span>
+            <span>2026</span>
+          </div>
+          <h3>Aegis Logistics</h3>
+          <p class="case-summary">
+            Full-stack tactical logistics simulation engine for multi-echelon supply distribution, threat-weighted
+            convoy routing, and real-time corridor disruptions.
+          </p>
+          <ul class="case-bullets">
+            <li>Implemented FEFO batch allocation with PostgreSQL row-level locking (<code>FOR UPDATE SKIP LOCKED</code>) and ACID transaction rollbacks.</li>
+            <li>Engineered threat-weighted Dijkstra routing, automatic strike rerouting, a <code>pgvector</code> RAG doctrine advisor, and a Leaflet map UI.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="pill-group mono">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>PostgreSQL</span>
+              <span>pgvector</span>
+              <span>Leaflet</span>
+            </div>
+            <a href="https://github.com/Hridyansh001/Aegis-Logistics" target="_blank" rel="noopener noreferrer" class="source-link mono">
+              Source ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Strain 03: Criminal Record Management System (CRMS) -->
+        <article class="case-card">
+          <span class="symbiote-corner tl" aria-hidden="true"></span>
+          <span class="symbiote-corner br" aria-hidden="true"></span>
+          <div class="case-top-meta mono">
+            <span><strong class="crimson">Strain 03</strong> Full-Stack · Relational DB</span>
+            <span>2026</span>
+          </div>
+          <h3>Criminal Record Management System (CRMS)</h3>
+          <p class="case-summary">
+            Full-stack criminal record management platform designed to manage FIR records, user accounts, criminal
+            profiles, and law enforcement workflows.
+          </p>
+          <ul class="case-bullets">
+            <li>Designed normalized relational schemas in MySQL with ER modeling, SQL joins, and server-side validation.</li>
+            <li>Built Spring Boot REST APIs with user registration, login authentication, and structured CRUD operations.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="pill-group mono">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>MySQL</span>
+              <span>Maven</span>
+              <span>JavaScript</span>
+            </div>
+            <a href="https://github.com/Hridyansh001/crimemanagementsystem-compiled" target="_blank" rel="noopener noreferrer" class="source-link mono">
+              Source ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Strain 04: PhishRadar -->
+        <article class="case-card">
+          <span class="symbiote-corner tl" aria-hidden="true"></span>
+          <span class="symbiote-corner br" aria-hidden="true"></span>
+          <div class="case-top-meta mono">
+            <span><strong class="crimson">Strain 04</strong> Cybersecurity · Detection</span>
+            <span>2026 – Present</span>
+          </div>
+          <h3>PhishRadar — Phishing URL Detection System</h3>
+          <p class="case-summary">
+            Intelligent phishing detection system identifying malicious URLs before user interaction through
+            domain heuristics and machine learning.
+          </p>
+          <ul class="case-bullets">
+            <li>Analyzes domain structure, suspicious tokens, URL length, and HTTPS usage with regex pattern matching and ML scoring.</li>
+            <li>Built with Spring Boot, MySQL, and a reactive web interface focused on minimizing false positives.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="pill-group mono">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>MySQL</span>
+              <span>React</span>
+              <span>Regex</span>
+            </div>
+            <a href="https://github.com/Hridyansh001/PhishRadar" target="_blank" rel="noopener noreferrer" class="source-link mono">
+              Source ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Strain 05: Multi-Answer & Abductive Reasoning -->
+        <article class="case-card">
+          <span class="symbiote-corner tl" aria-hidden="true"></span>
+          <span class="symbiote-corner br" aria-hidden="true"></span>
+          <div class="case-top-meta mono">
+            <span><strong class="crimson">Strain 05</strong> NLP · Transformers</span>
+            <span>2026</span>
+          </div>
+          <h3>SemEval 2026: Multi-Answer &amp; Abductive Reasoning</h3>
+          <p class="case-summary">
+            NLP research project focused on abductive reasoning and generating multiple valid answers to
+            reasoning-based questions.
+          </p>
+          <ul class="case-bullets">
+            <li>Fine-tuned the ALBERT transformer model for contextual language understanding on the SemEval 2026 dataset.</li>
+            <li>Evaluated multi-answer semantic similarity and reasoning performance using task-specific NLP metrics.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="pill-group mono">
+              <span>Python</span>
+              <span>NLP</span>
+              <span>Transformers</span>
+              <span>ALBERT</span>
+            </div>
+            <a href="https://github.com/Hridyansh001/semeval2026-multiple-answers-reasoning" target="_blank" rel="noopener noreferrer" class="source-link mono">
+              Source ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Strain 06: Plant Generalization -->
+        <article class="case-card">
+          <span class="symbiote-corner tl" aria-hidden="true"></span>
+          <span class="symbiote-corner br" aria-hidden="true"></span>
+          <div class="case-top-meta mono">
+            <span><strong class="crimson">Strain 06</strong> Systems · C++</span>
+            <span>C++</span>
+          </div>
+          <h3>Plant Generalization</h3>
+          <p class="case-summary">
+            Structured C++ project exploring the generalization of plant-related characteristics across varying
+            samples and environmental conditions.
+          </p>
+          <ul class="case-bullets">
+            <li>Focused on modular problem decomposition, structured sample organization, and reproducible analytical logic in C++.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="pill-group mono">
+              <span>C++</span>
+              <span>Data Organization</span>
+              <span>Analytical Modeling</span>
+            </div>
+            <a href="https://github.com/Hridyansh001/c-project-on-plant-generalization" target="_blank" rel="noopener noreferrer" class="source-link mono">
+              Source ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / SKILLS ("LETHAL MUTATIONS") -->
+    <section id="skills" class="content-section">
+      <div class="sec-kicker mono"><span class="sec-num">03</span> / ADAPTATIONS</div>
+      <h2 class="sec-heading">Lethal mutations.</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <span class="skill-cat mono">LANGUAGES</span>
+          <div class="pill-group mono">
+            <span>C</span>
+            <span>C++</span>
+            <span>Java</span>
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>TypeScript</span>
+            <span>SQL</span>
+            <span>HTML5 / CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-cat mono">FRAMEWORKS &amp; LIBRARIES</span>
+          <div class="pill-group mono">
+            <span>Spring Boot</span>
+            <span>FastAPI</span>
+            <span>React.js</span>
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>SQLAlchemy</span>
+            <span>Pydantic</span>
+            <span>Leaflet</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-cat mono">TOOLS &amp; PLATFORMS</span>
+          <div class="pill-group mono">
+            <span>Git &amp; GitHub</span>
+            <span>Docker</span>
+            <span>Linux</span>
+            <span>Postman</span>
+            <span>Apache Maven</span>
+            <span>Manifest V3</span>
+            <span>REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-cat mono">DATABASES</span>
+          <div class="pill-group mono">
+            <span>PostgreSQL</span>
+            <span>pgvector</span>
+            <span>MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-cat mono">SECURITY &amp; AI / ML</span>
+          <div class="pill-group mono">
+            <span>JWT &amp; BCrypt</span>
+            <span>Entropy &amp; Regex Detection</span>
+            <span>OCR</span>
+            <span>Transformers (ALBERT)</span>
+            <span>RAG Pipelines</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-cat mono">DSA &amp; MILESTONES</span>
+          <div class="pill-group mono">
+            <span>LeetCode 200+ Solved</span>
+            <span>NVIDIA Deep Learning Cert</span>
+            <span>SIH 2026 Internal Round</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CONTACT -->
+    <section id="contact" class="contact-section">
+      <div class="sec-kicker mono"><span class="sec-num">04</span> / CONTACT</div>
+      <h2 class="sec-heading">Let's bond across networks.</h2>
+      <p class="contact-sub">Got something to build or discuss? Drop me an email or connect below.</p>
+
+      <div class="contact-pills">
+        <a href="mailto:hridyanshthakran@gmail.com" class="contact-pill primary-pill">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>hridyanshthakran@gmail.com</span>
+        </a>
+        <a href="https://github.com/Hridyansh001" target="_blank" rel="noopener noreferrer" class="contact-pill">
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/hridyansh-t-279350398/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://leetcode.com/u/HridyanshThakran/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+          <span>LeetCode</span>
+        </a>
+      </div>
+
+     <div class="venom-chest-emblem-wrap" aria-hidden="true">
+        <svg class="venom-chest-svg" viewBox="0 0 1200 172" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="symbiote-fade-left" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="rgba(243, 244, 246, 0.35)" />
+              <stop offset="100%" stop-color="rgba(243, 244, 246, 0)" />
+            </linearGradient>
+            <linearGradient id="symbiote-fade-right" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(243, 244, 246, 0.35)" />
+              <stop offset="100%" stop-color="rgba(243, 244, 246, 0)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Faint Symbiote Tendril Extensions Wrapping Toward Edges -->
+          <g class="emblem-wisps" fill="none" stroke-width="1.2">
+            <path d="M160,52 Q95,48 30,58" stroke="url(#symbiote-fade-left)" />
+            <path d="M145,112 Q85,118 20,108" stroke="url(#symbiote-fade-left)" />
+            <path d="M1040,52 Q1105,48 1170,58" stroke="url(#symbiote-fade-right)" />
+            <path d="M1055,112 Q1115,118 1180,108" stroke="url(#symbiote-fade-right)" />
+          </g>
+
+          <!-- Iconic Venom Chest Spider Silhouette -->
+          <g class="venom-chest-symbol">
+            <!-- Mandibles / Fangs -->
+            <path d="M594,53 L589,40 L598,50 Z" />
+            <path d="M606,53 L611,40 L602,50 Z" />
+
+            <!-- Cephalothorax (Upper Diamond) -->
+            <path d="M600,48 L613,65 L600,76 L587,65 Z" />
+
+            <!-- Abdomen (Elongated Lower Diamond) -->
+            <path d="M600,79 L621,105 L600,144 L579,105 Z" />
+
+            <!-- Left Sweeping Chest Legs -->
+            <path d="M590,62 L490,20 L295,12 L485,31 L588,67 Z" />
+            <path d="M588,68 L435,44 L160,52 L432,56 L587,73 Z" />
+            <path d="M587,75 L425,88 L145,112 L428,100 L588,80 Z" />
+            <path d="M590,82 L485,124 L315,160 L494,135 L593,86 Z" />
+
+            <!-- Right Sweeping Chest Legs -->
+            <path d="M610,62 L710,20 L905,12 L715,31 L612,67 Z" />
+            <path d="M612,68 L765,44 L1040,52 L768,56 L613,73 Z" />
+            <path d="M613,75 L775,88 L1055,112 L772,100 L612,80 Z" />
+            <path d="M610,82 L715,124 L885,160 L706,135 L607,86 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <footer class="bottom-bar mono">
+        <span>© 2026 Hridyansh Thakran</span>
+        <span>Amity University Noida · B.Tech CSE '28</span>
+        <button type="button" class="footer-resume-link mono" id="footer-resume-btn">Resume</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- CHIBI VENOM MASCOT ("VENOM SMALL BOY") -->
+  <div class="venom-dock" id="venom-dock">
+    <div class="venom-puddle" aria-hidden="true"></div>
+    <button
+      type="button"
+      class="venom-mascot-btn"
+      id="venom-mascot-btn"
+      aria-label="Open Venom Symbiote RAG Assistant"
+      title="Click Venom to query Resume, LinkedIn & Strains"
+    >
+      <svg viewBox="0 0 140 140" class="venom-svg" role="img" aria-hidden="true">
+        <g filter="url(#mascot-goo)">
+          <!-- Animated Symbiote Tendrils -->
+          <path class="v-tendril vt1" d="M35,76 Q10,60 15,40 Q24,55 40,66 Z" fill="#090a0e" />
+          <path class="v-tendril vt2" d="M105,76 Q130,60 125,40 Q116,55 100,66 Z" fill="#090a0e" />
+          <path class="v-tendril vt3" d="M44,104 Q24,118 28,130 Q40,120 52,110 Z" fill="#090a0e" />
+          <path class="v-tendril vt4" d="M96,104 Q116,118 112,130 Q100,120 88,110 Z" fill="#090a0e" />
+          <path class="v-tendril vt5" d="M70,33 Q65,11 76,9 Q78,21 75,33 Z" fill="#090a0e" />
+
+          <!-- Chibi Head & Body -->
+          <ellipse cx="70" cy="72" rx="40" ry="37" fill="#090a0e" />
+          <path d="M43,98 C43,121 97,121 97,98 C93,89 47,89 43,98 Z" fill="#090a0e" />
+
+          <!-- Looping Symbiote Ink Drip -->
+          <circle class="v-drip" cx="87" cy="95" r="3.4" fill="#090a0e" />
+        </g>
+
+        <!-- Glossy Symbiote Rim -->
+        <path
+          d="M36,64 C38,42 56,36 70,36 C84,36 102,42 104,64"
+          fill="none"
+          stroke="rgba(255,255,255,0.28)"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+
+        <!-- Cursor-Tracked + Blinking Jagged White Eyes -->
+        <g id="venom-eyes">
+          <g class="venom-eye-blink">
+            <path d="M38,58 C44,50 58,56 64,68 C56,74 42,72 37,65 C36,62 37,60 38,58 Z" fill="#f8fafc" />
+            <path d="M102,58 C96,50 82,56 76,68 C84,74 98,72 103,65 C104,62 103,60 102,58 Z" fill="#f8fafc" />
+          </g>
+        </g>
+
+        <!-- Symbiote Grin & Fangs -->
+        <path d="M44,80 Q70,96 96,80 Q84,89 70,89 Q56,89 44,80 Z" fill="#e11d48" />
+        <path
+          d="M48,81 L52,86 L56,82 L61,88 L66,83 L70,89 L74,83 L79,88 L84,82 L88,86 L92,81"
+          fill="none"
+          stroke="#f8fafc"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <!-- SYMBIOTE RAG CHAT DRAWER -->
+  <aside class="rag-panel" id="rag-panel" aria-hidden="true">
+    <div class="rag-panel-head">
+      <div class="rag-head-left">
+        <span class="rag-avatar-badge">V</span>
+        <div>
+          <strong>Venom</strong>
+          <span class="rag-sub"><i class="online-dot"></i> Symbiote RAG · online</span>
+        </div>
+      </div>
+      <button type="button" class="rag-close mono" id="rag-close-btn" aria-label="Close RAG assistant">✕</button>
+    </div>
+
+    <div class="rag-body" id="rag-messages">
+      <div class="rag-welcome-bubble">
+        We are Venom — bonded to <strong>Hridyansh's</strong> knowledge base. Query us for his resume, LinkedIn, GitHub, LeetCode, or bonded strains.
+      </div>
+      <div class="rag-prompt-chips">
+        <button type="button" class="r-chip" data-q="Show the resume">Show the resume</button>
+        <button type="button" class="r-chip" data-q="Show LinkedIn and GitHub">Show LinkedIn</button>
+        <button type="button" class="r-chip" data-q="Show bonded strains">Bonded strains</button>
+        <button type="button" class="r-chip" data-q="Show lethal mutations and skills">Lethal mutations</button>
+      </div>
+    </div>
+
+    <form class="rag-input-bar" id="rag-form">
+      <input
+        type="text"
+        id="rag-input"
+        placeholder="Ask: show the resume, show linkedin, strains..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="rag-submit-btn" aria-label="Send query">↑</button>
+    </form>
+  </aside>
+
+  <!-- BUILT-IN RESUME VIEWER MODAL -->
+  <div class="modal-overlay" id="resume-modal" aria-hidden="true">
+    <div class="resume-window">
+      <div class="resume-bar no-print">
+        <span class="mono small">HridyanshThakran-Resume.pdf</span>
+        <div class="resume-bar-actions">
+          <button type="button" class="btn-primary small-pill" id="print-resume-btn">Download / Print PDF</button>
+          <button type="button" class="rag-close mono" id="close-resume-btn" aria-label="Close Resume">✕</button>
+        </div>
+      </div>
+
+      <div class="resume-paper" id="resume-printable">
+        <header class="cv-top">
+          <h1>Hridyansh Thakran</h1>
+          <p class="cv-contact-line">
+            8799728671 | Noida |
+            <a href="mailto:hridyanshthakran@gmail.com">hridyanshthakran@gmail.com</a> |
+            <a href="https://www.linkedin.com/in/hridyansh-t-279350398/" target="_blank" rel="noopener noreferrer">linkedin.com/in/hridyansh-t-279350398</a> |
+            <a href="https://github.com/Hridyansh001" target="_blank" rel="noopener noreferrer">github.com/Hridyansh001</a>
+          </p>
+        </header>
+
+        <section class="cv-block">
+          <h2>SUMMARY</h2>
+          <p>
+            Second-year B.Tech CSE student at Amity University, Noida, focused on backend development, cybersecurity,
+            and AI/ML. Built ShadowGuard, a real-time system that detects and blocks sensitive-data leakage in AI
+            prompts (Spring Boot, PostgreSQL, Chrome extension). Strong in Java, Python, C++ and DSA.
+          </p>
+        </section>
+
+        <section class="cv-block">
+          <h2>EDUCATION</h2>
+          <div class="cv-row">
+            <div><strong>B.Tech, Computer Science Engineering</strong> | Amity University, Noida | CGPA: 8.99</div>
+            <span class="mono">2024 – 2028 (expected)</span>
+          </div>
+          <div class="cv-row">
+            <div><strong>Class XII (CBSE)</strong> | Genius Public School, Ghaziabad | 82.6%</div>
+            <span class="mono">2024</span>
+          </div>
+          <div class="cv-row">
+            <div><strong>Class X (CBSE)</strong> | Amity International School, Noida | 90.2%</div>
+            <span class="mono">2022</span>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <h2>PROJECTS</h2>
+
+          <div class="cv-proj">
+            <div class="cv-row">
+              <strong>ShadowGuard: AI Prompt Data Leak Prevention | Java, Spring Boot, PostgreSQL, React</strong>
+              <span class="mono">Mar – Jul 2026</span>
+            </div>
+            <ul>
+              <li>Engineered a real-time detection pipeline combining 10+ regex patterns with Shannon-entropy analysis to catch API keys, government IDs, and credit-card numbers before prompts reach AI tools.</li>
+              <li>Designed a weighted risk-scoring engine that classifies prompts as SAFE, WARNING, or BLOCKED and automatically masks detected secrets.</li>
+              <li>Built the Spring Boot REST backend with JWT/BCrypt authentication and PostgreSQL persistence; added OCR-based scanning for PDF, DOCX, and image inputs.</li>
+              <li>Exposed APIs consumed by a Manifest V3 Chrome extension that intercepts prompts and a React admin dashboard.</li>
+            </ul>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-row">
+              <strong>Aegis Logistics: Tactical Logistics Simulation Engine | Python, FastAPI, PostgreSQL, pgvector, Leaflet</strong>
+              <span class="mono">2026</span>
+            </div>
+            <ul>
+              <li>Built a 4-layer simulation engine featuring threat-weighted Dijkstra routing, FEFO batch allocation with PostgreSQL <code>FOR UPDATE SKIP LOCKED</code> concurrency control, strike-triggered rerouting, and a <code>pgvector</code> RAG advisor.</li>
+            </ul>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-row">
+              <strong>PhishRadar: Intelligent Phishing Detection System | Java, Spring Boot, MySQL, React</strong>
+              <span class="mono">2026 – Present</span>
+            </div>
+            <ul>
+              <li>Analyzing URL characteristics—including domain structure, suspicious tokens, URL length, and HTTPS usage—using machine learning and rule-based heuristics to flag phishing threats.</li>
+            </ul>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-row">
+              <strong>SemEval 2026: Abductive &amp; Multi-Answer Reasoning | Python, NLP, Transformers</strong>
+              <span class="mono">2026</span>
+            </div>
+            <ul>
+              <li>Fine-tuning the ALBERT transformer model for abductive reasoning using contextual language understanding, evaluated on the SemEval 2026 dataset.</li>
+            </ul>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-row">
+              <strong>Criminal Records Management System (CRMS) | Java, Spring Boot, MySQL, HTML, CSS, JavaScript</strong>
+              <span class="mono">2026</span>
+            </div>
+            <ul>
+              <li>Developed a Spring Boot and MySQL application for managing criminal records and FIR details with authentication, relational schema design, and server-side validation.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <h2>TECHNICAL SKILLS</h2>
+          <p><strong>Languages:</strong> Java, Python, C++, C, JavaScript, TypeScript, SQL</p>
+          <p><strong>Backend &amp; Web:</strong> Spring Boot, FastAPI, REST APIs, React.js, Node.js, Express, HTML5, CSS3</p>
+          <p><strong>Databases &amp; Tools:</strong> PostgreSQL (pgvector), MySQL, Git, GitHub, Docker, Postman, Linux, Maven</p>
+          <p><strong>Concepts &amp; Focus:</strong> Data Structures &amp; Algorithms, OOP, JWT Authentication, OCR, Cybersecurity, AI/ML, Competitive Programming</p>
+        </section>
+
+        <section class="cv-block">
+          <h2>ACHIEVEMENTS &amp; CERTIFICATIONS</h2>
+          <ul>
+            <li>NVIDIA Deep Learning certification — <em>Fundamentals of Deep Learning</em> (Mar 2026)</li>
+            <li>Cleared the internal round of Smart India Hackathon 2026 with a vernacular-pedagogy EdTech solution for learning in regional languages</li>
+            <li>Solved 200+ problems on LeetCode across arrays, strings, trees, and dynamic programming</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
