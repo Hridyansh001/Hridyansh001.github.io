@@ -206,12 +206,16 @@ function runTerminalCommand(rawCmd) {
   } else if (cmd === "ask venom") {
     toggleRagPanel(true);
   }
-
+  else if (cmd === "avengers" || cmd === "assemble") {
+    openAvengersModal();
+  }
   const reply =
     cmd === "resume"
       ? "Opening HridyanshThakran-Resume.pdf viewer..."
       : cmd === "ask venom"
       ? "Summoning Venom Symbiote RAG assistant..."
+      : cmd === "avengers" || cmd === "assemble"
+      ? "Initializing Stark HUD // Avengers Initiative protocol..."
       : TERMINAL_COMMANDS[cmd] || `command not found: ${cmd}. Try 'help'.`;
 
   const entry = document.createElement("div");
@@ -338,6 +342,13 @@ const RAG_CHUNKS = [
     reply:
       "Lethal mutations include C, C++, Java, Python, JavaScript, TypeScript, and SQL across Spring Boot, FastAPI, React.js, PostgreSQL (pgvector), and MySQL—backed by 200+ LeetCode problems, an NVIDIA Deep Learning certification, and clearing the SIH 2026 internal round.",
   },
+  {
+    id: "CHUNK-AVENGERS",
+    action: "avengers",
+    text: "avengers initiative stark protocol iron man jarvis shield assemble hero dossier",
+    reply:
+      "Stark Industries override detected. Opening Hridyansh's Avengers Initiative tactical dossier and Arc Reactor core.",
+  },
 ];
 
 const STOP = new Set(["the", "is", "show", "me", "and", "or", "a", "an", "to", "for", "of", "in", "his", "my", "what"]);
@@ -447,6 +458,9 @@ function buildRagActionButtons(action) {
   if (action === "skills") {
     return `<div class="rag-link-row"><a href="#skills" class="rag-inline-btn" data-scroll-sec="1">View Lethal Mutations ↓</a></div>`;
   }
+  if (action === "avengers") {
+    return `<div class="rag-link-row"><button type="button" class="rag-inline-btn" data-open-avengers="1">Launch Avengers HUD</button></div>`;
+  }
   return "";
 }
 
@@ -480,7 +494,14 @@ function submitRagQuery(question) {
   ragMessages.scrollTop = ragMessages.scrollHeight;
 
   bMsg.querySelectorAll("[data-open-cv]").forEach((btn) => btn.addEventListener("click", openResumeModal));
+
   bMsg.querySelectorAll("[data-scroll-sec]").forEach((link) => link.addEventListener("click", () => toggleRagPanel(false)));
+  bMsg.querySelectorAll("[data-open-avengers]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      toggleRagPanel(false);
+      openAvengersModal();
+    })
+  );
 }
 
 document.getElementById("rag-form").addEventListener("submit", (e) => {
@@ -492,4 +513,46 @@ document.getElementById("rag-form").addEventListener("submit", (e) => {
 
 document.querySelectorAll(".r-chip").forEach((chip) => {
   chip.addEventListener("click", () => submitRagQuery(chip.dataset.q));
+});
+
+/* ============================================================================
+   8. AVENGERS INITIATIVE MODAL & ARC REACTOR INTERACTION
+   ============================================================================ */
+const avengersModal = document.getElementById("avengers-modal");
+const reactorBtn = document.getElementById("arc-reactor-btn");
+const reactorStatus = document.getElementById("reactor-status");
+
+function openAvengersModal() {
+  avengersModal.classList.add("open");
+  avengersModal.setAttribute("aria-hidden", "false");
+}
+
+function closeAvengersModal() {
+  avengersModal.classList.remove("open");
+  avengersModal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("nav-avengers-btn").addEventListener("click", openAvengersModal);
+document.getElementById("close-avengers-btn").addEventListener("click", closeAvengersModal);
+avengersModal.addEventListener("click", (e) => {
+  if (e.target === avengersModal) closeAvengersModal();
+});
+
+document.getElementById("avengers-open-resume").addEventListener("click", () => {
+  closeAvengersModal();
+  openResumeModal();
+});
+
+const REACTOR_MODES = [
+  { label: "ARC CORE: 100% NOMINAL", overdrive: false },
+  { label: "MARK-85 OVERDRIVE: 3.2 GJ/S", overdrive: true },
+  { label: "JARVIS DIAGNOSTICS: ONLINE", overdrive: false },
+];
+let reactorIdx = 0;
+
+reactorBtn.addEventListener("click", () => {
+  reactorIdx = (reactorIdx + 1) % REACTOR_MODES.length;
+  const mode = REACTOR_MODES[reactorIdx];
+  reactorStatus.textContent = mode.label;
+  reactorBtn.classList.toggle("overdrive", mode.overdrive);
 });

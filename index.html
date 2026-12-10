@@ -67,6 +67,13 @@
         <button type="button" class="nav-symbiote-icon" id="nav-venom-btn" title="Summon Venom RAG" aria-label="Summon Venom RAG">
           <span class="eye-pair"><i></i><i></i></span>
         </button>
+        <button type="button" class="nav-avengers-icon" id="nav-avengers-btn" title="Avengers Initiative Protocol" aria-label="Open Avengers Initiative Protocol">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M8.2 17.5 12 6.5l3.8 11" />
+            <path d="M9.3 14h6.8l-1.6-1.6" />
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -578,7 +585,7 @@
         </a>
       </div>
 
-     <div class="venom-chest-emblem-wrap" aria-hidden="true">
+      <div class="venom-chest-emblem-wrap" aria-hidden="true">
         <svg class="venom-chest-svg" viewBox="0 0 1200 172" preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="symbiote-fade-left" x1="100%" y1="0%" x2="0%" y2="0%">
@@ -743,7 +750,7 @@
         <header class="cv-top">
           <h1>Hridyansh Thakran</h1>
           <p class="cv-contact-line">
-             Noida |
+            Noida |
             <a href="mailto:hridyanshthakran@gmail.com">hridyanshthakran@gmail.com</a> |
             <a href="https://www.linkedin.com/in/hridyansh-t-279350398/" target="_blank" rel="noopener noreferrer">linkedin.com/in/hridyansh-t-279350398</a> |
             <a href="https://github.com/Hridyansh001" target="_blank" rel="noopener noreferrer">github.com/Hridyansh001</a>
@@ -848,6 +855,68 @@
             <li>Solved 200+ problems on LeetCode across arrays, strings, trees, and dynamic programming</li>
           </ul>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE AVENGERS INITIATIVE / STARK PROTOCOL MODAL -->
+  <div class="modal-overlay" id="avengers-modal" aria-hidden="true">
+    <div class="avengers-hud">
+      <div class="avengers-hud-top mono">
+        <div class="hud-badge">
+          <span class="hud-dot"></span>
+          <span>STARK INDUSTRIES // AVENGERS INITIATIVE</span>
+        </div>
+        <button type="button" class="rag-close mono" id="close-avengers-btn" aria-label="Close Avengers HUD">✕</button>
+      </div>
+
+      <div class="avengers-hud-body">
+        <!-- Interactive Arc Reactor Core -->
+        <div class="reactor-col">
+          <button type="button" class="arc-reactor-btn" id="arc-reactor-btn" title="Click to cycle Arc Reactor output">
+            <svg viewBox="0 0 140 140" class="reactor-svg" aria-hidden="true">
+              <circle cx="70" cy="70" r="62" class="reactor-outer" />
+              <circle cx="70" cy="70" r="48" class="reactor-ticks" />
+              <polygon points="70,28 106,90 34,90" class="reactor-triangle" />
+              <circle cx="70" cy="70" r="20" class="reactor-core" />
+            </svg>
+          </button>
+          <span class="mono reactor-status" id="reactor-status">ARC CORE: 100% NOMINAL</span>
+        </div>
+
+        <!-- Grounded Candidate Tactical File -->
+        <div class="hud-info-col">
+          <div class="mono hud-kicker">RECRUIT DOSSIER · EARTH-616</div>
+          <h3>Hridyansh Thakran</h3>
+          <p class="hud-desc">
+            B.Tech CSE '28 recruit at Amity University, Noida (8.99 CGPA). Cleared for backend defense systems,
+            AI prompt-leakage containment, and algorithmic combat.
+          </p>
+
+          <div class="hud-telemetry-grid mono">
+            <div class="hud-stat">
+              <span>DIVISION</span>
+              <strong>AI SECURITY &amp; BACKEND</strong>
+            </div>
+            <div class="hud-stat">
+              <span>PRIMARY ARMOR</span>
+              <strong>SHADOWGUARD · AEGIS</strong>
+            </div>
+            <div class="hud-stat">
+              <span>COMBAT LOG</span>
+              <strong>200+ LEETCODE SOLVED</strong>
+            </div>
+            <div class="hud-stat">
+              <span>CLEARANCE</span>
+              <strong>NVIDIA DL · SIH '26</strong>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button type="button" class="hud-btn-cyan mono" id="avengers-open-resume">Inspect Full CV</button>
+            <a href="https://github.com/Hridyansh001" target="_blank" rel="noopener noreferrer" class="hud-btn-ghost mono">GitHub Armory ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
