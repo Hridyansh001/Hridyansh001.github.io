@@ -260,7 +260,7 @@ const DOSSIER_RECORDS = {
       ["1. B.TECH CSE (2024–28)", "AMITY UNIVERSITY NOIDA · 8.99 CGPA"],
       ["2. CLASS XII CBSE (2024)", "GENIUS PUBLIC SCHOOL · 82.6%"],
       ["3. CLASS X CBSE (2022)", "AMITY INTL. SCHOOL NOIDA · 90.2%"],
-      ["4. STATUS", "SECOND-YEAR UNDERGRAD"],
+      ["4. STATUS", "THIRD-YEAR UNDERGRAD"],
     ],
   },
   milestones: {
@@ -315,7 +315,7 @@ const RAG_CHUNKS = [
     action: "resume",
     text: "resume cv curriculum vitae education amity university noida btech cse 2024 2028 cgpa 8.99 class xii genius public school 82.6 class x amity international 90.2",
     reply:
-      "Hridyansh Thakran is a second-year B.Tech CSE undergrad at Amity University, Noida (2024–2028, CGPA 8.99). Open the formatted Resume Sheet below to inspect or print as PDF.",
+      "Hridyansh Thakran is a third-year B.Tech CSE undergrad at Amity University, Noida (2024–2028, CGPA 8.99). Open the formatted Resume Sheet below to inspect or print as PDF.",
   },
   {
     id: "CHUNK-LINKS",
