@@ -11,69 +11,235 @@ const LINKS = {
 const ceilingCanvas = document.getElementById("symbiote-canvas");
 const ctx = ceilingCanvas.getContext("2d");
 let cWidth = 0;
-const cHeight = 118;
-let drips = [];
+const cHeight = 165;
+let tendrils = [];
+let fallingDrops = [];
+let ceilingPhase = 0;
+
+// Smooth multi-harmonic ceiling film height at any X coordinate
+function getCeilingBaseY(x, t) {
+  return (
+    11 +
+    Math.sin(x * 0.0085 + t * 0.7) * 4.2 +
+    Math.cos(x * 0.021 - t * 0.45) * 2.6 +
+    Math.sin(x * 0.047 + t * 0.9) * 1.3
+  );
+}
+
+function createTendril(x) {
+  const heavy = Math.random() < 0.38;
+  return {
+    x,
+    rootHalfW: heavy ? 18 + Math.random() * 14 : 10 + Math.random() * 10,
+    headRadius: heavy ? 5.2 + Math.random() * 2.8 : 2.8 + Math.random() * 2.2,
+    len: 8 + Math.random() * 22,
+    maxLen: heavy ? 68 + Math.random() * 44 : 36 + Math.random() * 34,
+    growSpeed: heavy ? 0.14 + Math.random() * 0.16 : 0.08 + Math.random() * 0.14,
+    phase: Math.random() * Math.PI * 2,
+    idleAmp: 3 + Math.random() * 5,
+    canPinch: heavy && Math.random() < 0.75,
+    recoilVel: 0,
+    state: "ooze", // "ooze" | "recoil"
+  };
+}
 
 function setupSymbioteCeiling() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   cWidth = window.innerWidth;
   ceilingCanvas.width = cWidth * dpr;
   ceilingCanvas.height = cHeight * dpr;
+  ceilingCanvas.style.height = `${cHeight}px`;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const count = Math.max(18, Math.floor(cWidth / 54));
-  drips = Array.from({ length: count }, (_, i) => ({
-    x: (cWidth / count) * i + (cWidth / count) * 0.5,
-    baseLen: 16 + Math.random() * 28,
-    amp: 8 + Math.random() * 18,
-    speed: 0.015 + Math.random() * 0.018,
-    phase: Math.random() * Math.PI * 2,
-    radius: 11 + Math.random() * 11,
-    dropOffset: Math.random() * 34,
-    dropSpeed: 0.3 + Math.random() * 0.42,
-  }));
+  // Clustered, irregular spacing instead of uniform grid intervals
+  tendrils = [];
+  fallingDrops = [];
+  let cursorX = 28;
+  while (cursorX < cWidth - 28) {
+    tendrils.push(createTendril(cursorX));
+    const cluster = Math.random() < 0.42;
+    cursorX += cluster ? 26 + Math.random() * 24 : 58 + Math.random() * 55;
+  }
+}
+
+function drawViscousTendril(d, baseY) {
+  const tipY = baseY + d.len;
+  const stretchRatio = Math.min(1, Math.max(0, (d.len - 12) / (d.maxLen - 12)));
+
+  // Neck thins progressively as gravity stretches the droplet downward
+  const rootW = d.rootHalfW * (1 - stretchRatio * 0.18);
+  const headR = d.headRadius * (0.72 + stretchRatio * 0.34);
+  const neckW = Math.max(1.35, headR * (0.78 - stretchRatio * 0.56));
+  const neckY = baseY + d.len * (0.58 + stretchRatio * 0.14);
+  const headCenterY = Math.max(baseY + headR * 0.6, tipY - headR);
+
+  // 1. Main pitch-black viscous silhouette (continuous bezier envelope)
+  ctx.fillStyle = "#030305";
+  ctx.beginPath();
+  ctx.moveTo(d.x - rootW * 1.35, baseY - 2);
+  ctx.bezierCurveTo(
+    d.x - rootW * 0.75,
+    baseY + 2,
+    d.x - neckW * 1.35,
+    neckY - d.len * 0.16,
+    d.x - neckW,
+    neckY
+  );
+  ctx.bezierCurveTo(
+    d.x - neckW * 0.85,
+    neckY + (headCenterY - neckY) * 0.55,
+    d.x - headR,
+    headCenterY - headR * 0.55,
+    d.x - headR,
+    headCenterY
+  );
+  ctx.arc(d.x, headCenterY, headR, Math.PI, 0, true);
+  ctx.bezierCurveTo(
+    d.x + headR,
+    headCenterY - headR * 0.55,
+    d.x + neckW * 0.85,
+    neckY + (headCenterY - neckY) * 0.55,
+    d.x + neckW,
+    neckY
+  );
+  ctx.bezierCurveTo(
+    d.x + neckW * 1.35,
+    neckY - d.len * 0.16,
+    d.x + rootW * 0.75,
+    baseY + 2,
+    d.x + rootW * 1.35,
+    baseY - 2
+  );
+  ctx.closePath();
+  ctx.fill();
+
+  // 2. Wet-ink specular highlight along the stretching neck & bulb
+  if (d.len > 14 && headR > 2.6) {
+    ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
+    ctx.beginPath();
+    const hlTopY = baseY + d.len * 0.28;
+    const hlBotY = headCenterY + headR * 0.45;
+    const hlLeft = d.x - neckW * 0.48;
+    const bulbLeft = d.x - headR * 0.56;
+
+    ctx.moveTo(hlLeft, hlTopY);
+    ctx.quadraticCurveTo(bulbLeft, headCenterY, d.x - headR * 0.22, hlBotY);
+    ctx.quadraticCurveTo(bulbLeft + 1.5, headCenterY, hlLeft + 1.2, hlTopY);
+    ctx.closePath();
+    ctx.fill();
+  }
 }
 
 function drawSymbioteCeiling() {
   ctx.clearRect(0, 0, cWidth, cHeight);
+  ceilingPhase += 0.016;
 
-  // Pitch-black liquid symbiote base along top edge
+  // 1. Continuous undulating viscous ceiling pool
   ctx.fillStyle = "#030305";
-  ctx.fillRect(-10, -6, cWidth + 20, 16);
+  ctx.beginPath();
+  ctx.moveTo(-10, -8);
+  for (let x = -10; x <= cWidth + 10; x += 14) {
+    ctx.lineTo(x, getCeilingBaseY(x, ceilingPhase));
+  }
+  ctx.lineTo(cWidth + 10, -8);
+  ctx.closePath();
+  ctx.fill();
 
-  drips.forEach((d) => {
-    d.phase += d.speed;
-    const len = d.baseLen + Math.sin(d.phase) * d.amp;
-    const sway = d.x + Math.cos(d.phase * 0.8) * 7;
+  // Subtle wet sheen ridge along the pooled ceiling meniscus
+  ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+  ctx.beginPath();
+  for (let x = 0; x <= cWidth; x += 16) {
+    const y = getCeilingBaseY(x, ceilingPhase) - 3.2;
+    if (x === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  for (let x = cWidth; x >= 0; x -= 16) {
+    ctx.lineTo(x, getCeilingBaseY(x, ceilingPhase) - 1.6);
+  }
+  ctx.closePath();
+  ctx.fill();
 
+  // 2. Update & render each gravity-stretched tendril
+  tendrils.forEach((d) => {
+    const baseY = getCeilingBaseY(d.x, ceilingPhase);
+
+    if (d.state === "recoil") {
+      // Elastic snap-back after a droplet pinches off
+      d.len += d.recoilVel;
+      d.recoilVel *= 0.84;
+      if (d.len <= 8 || Math.abs(d.recoilVel) < 0.15) {
+        d.len = Math.max(7, d.len);
+        d.recoilVel = 0;
+        d.state = "ooze";
+        d.maxLen = (d.canPinch ? 66 : 36) + Math.random() * 42;
+      }
+    } else if (d.canPinch) {
+      // Gravity accelerates elongation as the droplet grows heavier
+      const gravityBoost = 1 + Math.pow(d.len / d.maxLen, 2.2) * 2.4;
+      d.len += d.growSpeed * gravityBoost;
+
+      if (d.len >= d.maxLen) {
+        // Pinch off a teardrop and recoil the remaining tendril
+        const dropR = d.headRadius * 0.85;
+        fallingDrops.push({
+          x: d.x,
+          y: baseY + d.len - dropR,
+          vy: 0.75,
+          r: dropR,
+          alpha: 1,
+        });
+        d.len *= 0.42;
+        d.recoilVel = -2.8;
+        d.state = "recoil";
+      }
+    } else {
+      // Slow viscous breathing bulge for non-detaching tendrils
+      d.phase += 0.014;
+      d.len = 12 + d.idleAmp + Math.sin(d.phase) * d.idleAmp;
+    }
+
+    drawViscousTendril(d, baseY);
+  });
+
+  // 3. Render pinched-off falling teardrops with velocity stretch
+  for (let i = fallingDrops.length - 1; i >= 0; i--) {
+    const drop = fallingDrops[i];
+    drop.vy += 0.11; // gravity acceleration
+    drop.y += drop.vy;
+    if (drop.y > cHeight - 36) {
+      drop.alpha -= 0.055;
+    }
+
+    if (drop.alpha <= 0 || drop.y > cHeight + 12) {
+      fallingDrops.splice(i, 1);
+      continue;
+    }
+
+    const stretchY = Math.min(2.3, 1 + drop.vy * 0.16);
+    const squeezeX = 1 / Math.sqrt(stretchY);
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, drop.alpha);
+    ctx.translate(drop.x, drop.y);
+    ctx.scale(squeezeX, stretchY);
+
+    // Teardrop profile (tapered tail + rounded bottom)
     ctx.fillStyle = "#030305";
     ctx.beginPath();
-    ctx.moveTo(d.x - d.radius, 6);
-    ctx.quadraticCurveTo(sway, 6 + len * 0.65, sway, 6 + len);
-    ctx.quadraticCurveTo(sway, 6 + len * 0.65, d.x + d.radius, 6);
+    ctx.moveTo(0, -drop.r * 1.65);
+    ctx.bezierCurveTo(drop.r * 0.9, -drop.r * 0.5, drop.r, drop.r * 0.2, 0, drop.r);
+    ctx.bezierCurveTo(-drop.r, drop.r * 0.2, -drop.r * 0.9, -drop.r * 0.5, 0, -drop.r * 1.65);
     ctx.closePath();
     ctx.fill();
 
-    // Terminal symbiote bulb
+    // Wet specular glint on falling droplet
+    ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
     ctx.beginPath();
-    ctx.arc(sway, 6 + len, d.radius * 0.56, 0, Math.PI * 2);
+    ctx.ellipse(-drop.r * 0.28, drop.r * 0.12, drop.r * 0.18, drop.r * 0.42, -0.15, 0, Math.PI * 2);
     ctx.fill();
 
-    // Specular wet-ink sheen highlight on each bulb
-    ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-    ctx.beginPath();
-    ctx.arc(sway - d.radius * 0.18, 6 + len - d.radius * 0.18, d.radius * 0.18, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Pinching micro-droplet
-    ctx.fillStyle = "#030305";
-    d.dropOffset += d.dropSpeed;
-    if (d.dropOffset > 42) d.dropOffset = 0;
-    const r = Math.max(1.3, 4.6 * (1 - d.dropOffset / 42));
-    ctx.beginPath();
-    ctx.arc(sway, 6 + len + d.dropOffset, r, 0, Math.PI * 2);
-    ctx.fill();
-  });
+    ctx.restore();
+  }
 
   requestAnimationFrame(drawSymbioteCeiling);
 }
