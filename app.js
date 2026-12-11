@@ -186,7 +186,7 @@ const terminalInput = document.getElementById("terminal-input");
 const TERMINAL_COMMANDS = {
   help: "Commands: neofetch · strains · mutations · cat contact.txt · resume · ask venom · clear",
   strains:
-    "01 ShadowGuard (Spring Boot/PostgreSQL) · 02 Aegis Logistics (FastAPI/pgvector) · 03 CRMS · 04 PhishRadar · 05 SemEval 2026 (ALBERT) · 06 Plant Generalization (C++)",
+    "01 ShadowGuard (Spring Boot/PostgreSQL) · 02 Aegis Logistics (FastAPI/pgvector) · 03 CRMS · 04 PhishRadar · 05 HiveMind(ALBERT) · 06 Plant Generalization (C++)",
   mutations:
     "Languages: C, C++, Java, Python, JS, TS, SQL | Frameworks: Spring Boot, FastAPI, React, Node.js | DB: PostgreSQL (pgvector), MySQL | DSA: LeetCode 200+ Solved",
   "cat contact.txt": `email: ${LINKS.email} | github: github.com/Hridyansh001 | linkedin: linkedin.com/in/hridyansh-t-279350398 | leetcode: leetcode.com/u/HridyanshThakran`,
@@ -273,7 +273,7 @@ const DOSSIER_RECORDS = {
       ["1. CERTIFICATION", "NVIDIA DEEP LEARNING (MAR 2026)"],
       ["2. HACKATHON", "SIH 2026 INTERNAL ROUND CLEARED"],
       ["3. LEETCODE", "200+ PROBLEMS SOLVED"],
-      ["4. RESEARCH", "SEMEVAL 2026 (ALBERT NLP)"],
+      ["4. RESEARCH", "HiveMind (ALBERT NLP)"],
     ],
   },
   links: {
@@ -331,9 +331,9 @@ const RAG_CHUNKS = [
   {
     id: "CHUNK-STRAINS",
     action: "projects",
-    text: "strains projects shadowguard aegis logistics crms criminal record management phishradar semeval 2026 abductive multi answer reasoning plant generalization spring boot fastapi postgresql pgvector leaflet albert",
+    text: "strains projects shadowguard aegis logistics crms criminal record management phishradar HiveMind reasoning plant generalization spring boot fastapi postgresql pgvector leaflet albert",
     reply:
-      "Hridyansh has bonded 6 core strains: ShadowGuard (AI prompt DLP with Spring Boot & PostgreSQL), Aegis Logistics (FastAPI, pgvector & Leaflet), CRMS (Spring Boot & MySQL), PhishRadar, SemEval 2026 Multi-Answer Reasoning (ALBERT), and Plant Generalization (C++).",
+      "Hridyansh has bonded 6 core strains: ShadowGuard (AI prompt DLP with Spring Boot & PostgreSQL), Aegis Logistics (FastAPI, pgvector & Leaflet), CRMS (Spring Boot & MySQL), PhishRadar, HiveMind (ALBERT), and Plant Generalization (C++).",
   },
   {
     id: "CHUNK-MUTATIONS",
